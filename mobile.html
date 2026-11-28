@@ -3,6 +3,40 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<script>
+  function __isFortaPhone() {
+    var ua = navigator.userAgent || navigator.vendor || '';
+    if (navigator.userAgentData && typeof navigator.userAgentData.mobile === 'boolean' && navigator.userAgentData.mobile) {
+      return true;
+    }
+    if (/Android.*Mobile|iPhone|iPod|BlackBerry|IEMobile|Opera Mini|Windows Phone|Mobile Safari|wv\)|FBAN|FBAV|Instagram/i.test(ua)) {
+      return true;
+    }
+    var minScreen = (window.screen && window.screen.width && window.screen.height)
+      ? Math.min(window.screen.width, window.screen.height)
+      : 9999;
+    var hasTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    if (hasTouch && minScreen <= 540) {
+      return true;
+    }
+    return false;
+  }
+
+  (function() {
+    function checkDevice() {
+      var vw = window.innerWidth || 390;
+      if (!__isFortaPhone() && vw >= 780) {
+        location.replace('desktop.html' + (location.search || '') + (location.hash || ''));
+      }
+    }
+    checkDevice();
+    var t;
+    window.addEventListener('resize', function() {
+      clearTimeout(t);
+      t = setTimeout(checkDevice, 120);
+    });
+  })();
+</script>
 <meta name="theme-color" content="#0B0B0D" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -55,7 +89,7 @@
     padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     box-shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 24px 60px rgba(0,0,0,0.85);
   }
-  @media (max-width: 520px) {
+  @media (max-width: 920px) {
     .app-shell { max-width: 100%; box-shadow: none; }
   }
 
@@ -213,7 +247,7 @@
     padding: 7px 4px calc(8px + env(safe-area-inset-bottom, 0px)) 4px;
     z-index: 50;
   }
-  @media (max-width: 520px) { .bottom-nav { max-width: 100%; } }
+  @media (max-width: 920px) { .bottom-nav, .sheet { max-width: 100%; } }
   .bn-btn {
     border: none; background: transparent; color: var(--muted);
     display: flex; flex-direction: column; align-items: center; gap: 3px;
@@ -486,7 +520,6 @@
     <div class="sh-field"><label>Vendedor</label><select class="sh-select" id="fVend"></select></div>
     <div class="sh-field"><label>Grupo de Produto</label><select class="sh-select" id="fGrp"></select></div>
 
-    <div style="text-align:center;margin-top:2px;"><a href="index.html?desktop=1" style="color:#8A8A9B;font-size:11.5px;text-decoration:underline;">Abrir versão Desktop completa</a></div>
     <div class="sh-actions">
       <button class="sh-btn-clear" id="btnReset">Limpar tudo</button>
       <button class="sh-btn-apply" id="btnApplySheet">Ver Resultados</button>
